@@ -30,7 +30,7 @@ class Hash_Crack:
             try:
                 with open(file, 'r', errors='ignore') as data_extracted:
                     for data in data_extracted.readlines():
-                        temp_var.append(data.strip())
+                        temp_var.append(data.strip("\n"))
             except Exception as er:
                 print(colored(f"\n\t[!] Could not continue due to {er}","red"))
                 sys.exit(1)
