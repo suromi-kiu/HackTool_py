@@ -112,7 +112,11 @@ class subnetting_tool:
     def make_request(self):
 
         hosts = self.get_total_hosts()
-        binary_ip = self.convert_ip_to_binary()
+        try:
+            binary_ip = self.convert_ip_to_binary()
+        except ValueError:
+            print(colored("\n\t[!] Bad format of IP","red"))
+            sys.exit(1)
         net_mask_binary = self.calculate_netmask(binary_ip)
         network_id_binary = self.network_id(binary_ip.split("."), net_mask_binary.split("."))
         broadcast_address_binary = self.broadcast_address(binary_ip.split("."))
