@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 
+from modules import port_scanner, HashCrack, SubnettingTool
 from termcolor import colored
-from modules import port_scanner, HashCrack
 
 import os, sys, argparse, subprocess
 
 def arguments():
 
-    argu = argparse.ArgumentParser(description='Tool')
-    argu.add_argument('-v', '--version', action='version', version='%(prog)s 1.0', help="Version")
-    argu.add_argument('-m', '--mode', dest="mode", choices=["PortScanner", "HashCrack"], required=True, help='Write the mode [PortScanner -t -p]')
+    argu = argparse.ArgumentParser(description='Recolection of Tools')
+    argu.add_argument('-v', '--version', action='version', version='%(prog)s 1.1', help="Version")
+    argu.add_argument('-m', '--mode', dest="mode", choices=["PortScanner", "HashCrack", "SubnettingTool"], required=True, help='Write the mode [PortScanner -t -p]')
     argu.add_argument('-hm', '--hashcrack_mode', dest="hash_mode", choices=["MD5","SHA1","LM"], help='Write the Mode of HashCrack')
-    argu.add_argument('-t', '--target', dest="target", required=True, help="[PortScanner :: Write the IP] [HashCrack :: Write the password's file]")
-    argu.add_argument('-p', '--payload', dest="payload", help='[PortScanner :: -p [22][22-100][22,23]] [HashCrack :: -p Wordlist.txt]')
+    argu.add_argument('-t', '--target', dest="target", required=True, help="[PortScanner :: Write the IP] [HashCrack :: Write the password's file] [SubnettingTool :: Write the HOST]")
+    argu.add_argument('-p', '--payload', dest="payload", help='[PortScanner :: -p [22][22-100][22,23]] [HashCrack :: -p Wordlist.txt] [SubnettingTool :: -p 24 [Write the CIDR]]')
 
     return argu
 
@@ -41,6 +41,14 @@ def modes(data):
                 print(colored(f"\t[+] Wordlist's file: {parsed_data.payload}","blue"))
                 hashcrack = HashCrack.Hash_Crack(parsed_data.hash_mode, parsed_data.target, parsed_data.payload)
                 hashcrack.cracking_hashes()
+        case "SubnettingTool":
+            if not parsed_data.payload:
+                print(colored("\n[!] Write the CIDR of your IPV4 HOST","red"))
+            else:
+                subprocess.run(['figlet "Subnetting Tool" | lolcat -f | boxes -d stone'], shell=True)
+                print(colored(f"\n{35*'-'}Provied Data{35*'-'}","green"))
+                subnet = SubnettingTool.subnetting_tool(parsed_data.target, parsed_data.payload)
+                subnet.make_request()
         case _:
             print(parsed_data.mode)
 
