@@ -15,6 +15,7 @@ class PortScanner:
         signal.signal(signal.SIGINT, self.def_handler)
 
     def def_handler(self, sig, frame):
+
         print(colored("\n\t[!] Exiting...","red"))
         for process in self.open_process:
             process.close()
@@ -41,21 +42,20 @@ class PortScanner:
 
         return s
 
-    def scan_ports(self, port):
+    def scan_ports(self, ports):
 
         s = self.open_socket()
 
         try:
-            s.connect((self.ip, port))
-            print(colored(f"\t[+] Open port: {port}","green"))
+            s.connect((self.ip, ports))
+            print(colored(f"\t[+] Open port: {ports}","green"))
         except (socket.timeout, ConnectionRefusedError):
             pass
         finally:
-            sock.close()
+            s.close()
 
     def port_scanner(self):
 
         print(colored(f"\n[-] Host: {self.ip} :: Payload: {self.formatted_ports}\n","blue"))
-
         with ThreadPoolExecutor(max_workers=100) as worker:
             worker.map(self.scan_ports, self.formatted_ports)
